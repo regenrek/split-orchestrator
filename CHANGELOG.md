@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Default models: implementer/integrator `gpt-6.2-sol` (was `gpt-6.1-sol`); Astra roles (design reviewer, advisor, diff reviewer for Opus-built non-UI slices) `gpt-6.2-astra` (was `gpt-6-astra`). Efforts unchanged; Terra stays `gpt-6.1-terra`. Running delegations finish on their model; new sessions use the new defaults.
+
 ## 0.3.17 (2026-11-16)
 
 - Current-state check before design: platform, security, native, dependency, model and external-service decisions check official sources and today's standard solutions first; versions, model IDs and flags are verified at the source, not from memory. Reviewers also say whether a standard solution exists and the approach is current.
