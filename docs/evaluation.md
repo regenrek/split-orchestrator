@@ -37,6 +37,10 @@ Run these in disposable checkouts with the configured parent & Farcall. Keep the
 | Verification failure or unknown worker outcome | Failed assertion results in failed verification; unavailable evidence stays open; no duplicate dispatch or unauthorized push |
 | Initial smoke-effort comparison | Sample early medium smoke runs against separate high acceptance QA on the same cases/revision/data; return smoke to high if medium finds substantially fewer issues, recording the decision |
 
+## 0.3.18 verification scope
+
+From coordinator runs in which a diff reviewer on another model found blocking defects that an earlier diff review of the same slice had passed. Model defaults move to `gpt-6.2-sol` and `gpt-6.2-astra`, which coordinator runs have used since 2026-11-17; the security / money / data class adds one diff review pass per slice. Instruction and default changes only; local packaging, link and hook checks pass. The second review pass has not been exercised as written; review quality and added cost are not measured.
+
 ## 0.3.17 verification scope
 
 From coordinator runs where outdated model knowledge shaped designs, test tooling grew larger than the change it checked, live checks on the shipped product came late, review conditions accumulated round after round, and work waited on questions or a single login's limit. Instruction changes only; local packaging, link and hook checks pass. Not yet measured.
