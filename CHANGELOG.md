@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Astra roles (diff reviewer for Opus-built non-UI slices, second diff reviewer, design reviewer, advisor) default to `gpt-6.3-astra` (was `gpt-6.2-astra`). Efforts unchanged; Sol stays `gpt-6.2-sol`, Terra stays `gpt-6.1-terra`. Running delegations finish on their model; new sessions use the new default.
+- Marketplace description names Terra, not Sol, for browser/Electron tests and acceptance QA.
+
 ## 0.3.18 (2026-11-22)
 
 - Security / money / data class: each slice gets two independent diff reviews, one by Opus and one by Astra (second diff reviewer `gpt-6.2-astra` / high; `claude-opus-5-5` / high when Astra is the slice's diff reviewer). Both start on the same head with the same input and without each other's findings, and feed one correction; the diff reviewer runs the tests and does all rechecks. Other classes are unchanged.
