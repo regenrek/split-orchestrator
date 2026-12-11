@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.19 (2026-12-12)
 
 - Astra roles (diff reviewer for Opus-built non-UI slices, second diff reviewer, design reviewer, advisor) default to `gpt-6.3-astra` (was `gpt-6.2-astra`). Efforts unchanged; Sol stays `gpt-6.2-sol`, Terra stays `gpt-6.1-terra`. Running delegations finish on their model; new sessions use the new default.
 - Marketplace description names Terra, not Sol, for browser/Electron tests and acceptance QA.
