@@ -2,7 +2,7 @@
 
 Farcall is a separately installed dependency and canonical owner of its call schema, supported options, waits, IDs/idempotency, resume, isolation and transport artifacts. Split calls its tools directly, not the standalone Farcall worker skill, and supplies task ownership and acceptance criteria as part of the user-authorized orchestration.
 
-This reference governs dispatches assigned to Farcall. An explicitly preselected native host stream follows [transport scope](ownership.md#transport-scope), not a Farcall fallback.
+This reference governs dispatches assigned to Farcall. Native roles in the [role table](review.md) and explicitly preselected native host streams follow [transport scope](ownership.md#transport-scope), not a Farcall fallback.
 
 ## Resolve the actual contract
 
@@ -12,7 +12,7 @@ Keep the parent configured for a direct pending MCP call per Farcall's host inst
 
 ## Split's dispatch responsibilities
 
-- Choose role/model/effort under the [canonical roles and tiers](review.md), including the distinct medium-effort cases for trivial implementation and fixed-checklist smoke. Never apply a smoke-only effort validator to trivial implementation.
+- Choose role/model/effort under the [canonical roles and tiers](review.md), including the medium effort for fixed-checklist smoke.
 - Prepare a standalone brief, exact checkout/base, exclusive ownership and expected evidence. Use the installed tool's file-brief facility for long instructions. Keep writable areas disjoint; independent deliverables may batch, integration follows dependencies.
 - Persist task/attempt/dispatch intent under the [continuity contract](coordination.md). Give the transport exact IDs; consume the returned result once. A missing notice or uncertain outcome is no ground for replacement work.
 - Wait directly. After interruption/timeout follow Farcall's actual recovery status and records. An unobserved result is not failure; a completed CLI is not product acceptance. Resume only the identified original session under the installed contract.

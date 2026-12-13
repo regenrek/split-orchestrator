@@ -4,7 +4,7 @@ Install Split Orchestrator & Farcall's Codex worker on the machine running Claud
 
 Optional: start BB Codex threads with `--service-tier fast` if you want the fast tier; Split records the tier actually used.
 
-The default coordinator dispatches workers through Farcall. An explicitly chosen native delegation path inside a host stream is a scoped user or project choice, not an implementation fallback; record it before dispatch under [transport scope](../../plugin/skills/orchestrate/references/ownership.md#transport-scope). Never use a host thread or native worker to reroute a pending, failed or unknown Farcall attempt.
+The coordinator dispatches Codex roles through Farcall and starts the role table's native roles (Opus builder, Neon reviewer) as native sessions. Any other explicitly chosen native delegation path inside a host stream is a scoped user or project choice, not an implementation fallback; record it before dispatch under [transport scope](../../plugin/skills/orchestrate/references/ownership.md#transport-scope). Never use a host thread or native worker to reroute a pending, failed or unknown Farcall attempt.
 
 ## Load the canonical workflow
 

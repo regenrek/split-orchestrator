@@ -8,7 +8,7 @@ argument-hint: <task and optional constraints>
 
 Entrypoint for the root coordinator. A host stream reading it applies the rules for its assigned role under [transport scope](references/ownership.md#transport-scope); reading this skill does not reassign the stream as root coordinator.
 
-You coordinate and own final acceptance. A fresh Opus builder session owns implementation, integration and corrections for every class. Where the tier requires diff review, the diff reviewer (Neon, or Astra without a Gemini route) reviews code and runs the tests; Astra reviews the design of security / money / data work once before build, and each slice of that class gets a second independent diff review by Astra. No model reviews its own build. Terra runs the first live test after the first build slice and the acceptance QA without repairing product code. Optional Haiku routine checker handles bounded non-GUI checks. Before dispatch pick the change class from the [review tiers](references/review.md); it fixes build effort, review depth and QA form for the slice.
+You coordinate and own final acceptance. A fresh Opus builder session owns implementation, integration and corrections for every class. Where the tier requires it, a separate diff reviewer reviews code and runs the tests; security / money / data work also gets one design review before build and a second independent diff review per slice. Who fills each review role, and the fallback without a given model, comes only from the [role table](references/review.md); no model reviews its own build. Terra runs the first live test after the first build slice and the acceptance QA without repairing product code. Optional Haiku routine checker handles bounded non-GUI checks. Before dispatch pick the change class from the [review tiers](references/review.md); it fixes build effort, review depth and QA form for the slice.
 
 ## 1. Verify the setup
 
@@ -87,7 +87,7 @@ Do not edit another owner's components, delegate further, or push, merge to
 main, deploy, publish or contact people outside the team. Request shared changes from the coordinator.
 ```
 
-Native builder and Neon reviewer sessions use the host's completion contract under [transport scope](references/ownership.md#transport-scope). Farcall dispatches: direct completion waits; batch independent tasks in disjoint checkouts. Explicitly selected native host streams use the corresponding host completion contract under [transport scope](references/ownership.md#transport-scope). Do not dispatch consumers of unfinished contracts. While waiting, do not poll worker status, repeatedly tail logs or do the same work. Timeout or interrupted batch: outcome unknown until reconciled, never permission to launch duplicates.
+Native sessions (the role table's native roles and explicitly selected native host streams) use the host's completion contract under [transport scope](references/ownership.md#transport-scope). Farcall dispatches: direct completion waits; batch independent tasks in disjoint checkouts. Do not dispatch consumers of unfinished contracts. While waiting, do not poll worker status, repeatedly tail logs or do the same work. Timeout or interrupted batch: outcome unknown until reconciled, never permission to launch duplicates.
 
 ## 4. Integrate and correct
 
