@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Builder: a fresh Opus session (`claude-opus-5-5`) builds and integrates every class, including UI; Sol no longer builds by default. The coordinator never builds or reviews.
+- Diff reviewer: Neon (`gemini-4-neon` / high) through a host session on a Gemini route; it runs the affected tests. Without a Gemini route Astra (`gpt-6.3-astra`) takes the diff review and Sol (`gpt-6.2-sol`) becomes the second reviewer where one is needed; the substitution is recorded. No model reviews its own build.
+- Security / money / data: Astra reviews the submitted design once before build and is the second diff reviewer. The second review now runs the affected tests too; no diff review is static-only. The design reviewer reviews the design it is given, no open-ended design work or probing.
+- Before review the existing test suite is green on the reviewed head; a red existing test goes back to the builder. Builder briefs name the existing owner of every touched rule and ask for the smallest sufficient test.
+- Terra: first live test after the first build slice, acceptance QA, operating-system and installer QA.
+- A synthetic substitute (mock backend, stub harness, recorded replay, a tool that bypasses the product) never counts as acceptance of a user path.
+- The session rules no longer restate the reviewer chain; they point to the role table in `review.md`, the single owner of models and review passes.
+
 ## 0.3.19 (2026-12-12)
 
 - Astra roles (diff reviewer for Opus-built non-UI slices, second diff reviewer, design reviewer, advisor) default to `gpt-6.3-astra` (was `gpt-6.2-astra`). Efforts unchanged; Sol stays `gpt-6.2-sol`, Terra stays `gpt-6.1-terra`. Running delegations finish on their model; new sessions use the new default.

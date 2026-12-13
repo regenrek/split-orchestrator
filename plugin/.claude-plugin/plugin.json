@@ -2,7 +2,7 @@
   "name": "split-orchestrator",
   "displayName": "Split Orchestrator",
   "version": "0.3.19",
-  "description": "Opus coordinates, reviews and builds UI natively; Astra design-reviews security, money and data work before build; Sol implements and integrates; Terra runs browser/Electron tests and acceptance QA through Farcall.",
+  "description": "Opus coordinates and builds; Neon reviews diffs and runs the tests (Astra without a Gemini route); Astra reviews security, money and data designs and gives them a second diff review; Terra tests live through Farcall.",
   "author": {
     "name": "Kevin Kern",
     "url": "https://github.com/regenrek"
@@ -15,7 +15,7 @@
     "orchestration",
     "farcall",
     "opus",
-    "sol",
+    "terra",
     "acceptance"
   ]
 }

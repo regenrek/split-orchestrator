@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Coordinate implementation and live QA through Farcall with Opus owning architecture and acceptance, Sol building and integrating, and Terra testing live. Use for features, fixes, migrations or refactors that the user wants built or orchestrated. The root coordinator requires the configured Opus session and Farcall Codex worker; do not use for read-only questions.
+description: Coordinate implementation, review and live QA with Opus owning architecture, acceptance and the build, Neon reviewing diffs, Astra reviewing security, money and data work, and Terra testing live. Use for features, fixes, migrations or refactors that the user wants built or orchestrated. The root coordinator requires the configured Opus session and the Farcall Codex worker; do not use for read-only questions.
 argument-hint: <task and optional constraints>
 ---
 
@@ -8,7 +8,7 @@ argument-hint: <task and optional constraints>
 
 Entrypoint for the root coordinator. A host stream reading it applies the rules for its assigned role under [transport scope](references/ownership.md#transport-scope); reading this skill does not reassign the stream as root coordinator.
 
-You coordinate and own final acceptance. Sol owns implementation, integration and corrections; UI-class builds go to the UI implementer per review tiers. Where the tier requires diff review, Opus diff reviewer reviews code (Astra for Opus-built non-UI slices); Astra reviews the design of security / money / data work once before build, and each slice of that class gets two independent diff reviews, one by Opus and one by Astra. Fresh Terra QA tests the integrated result without repairing product code. Optional Haiku routine checker handles bounded non-GUI checks. Before dispatch pick the change class from the [review tiers](references/review.md); it fixes build effort, review depth and QA form for the slice.
+You coordinate and own final acceptance. A fresh Opus builder session owns implementation, integration and corrections for every class. Where the tier requires diff review, the diff reviewer (Neon, or Astra without a Gemini route) reviews code and runs the tests; Astra reviews the design of security / money / data work once before build, and each slice of that class gets a second independent diff review by Astra. No model reviews its own build. Terra runs the first live test after the first build slice and the acceptance QA without repairing product code. Optional Haiku routine checker handles bounded non-GUI checks. Before dispatch pick the change class from the [review tiers](references/review.md); it fixes build effort, review depth and QA form for the slice.
 
 ## 1. Verify the setup
 
@@ -18,14 +18,14 @@ You coordinate and own final acceptance. Sol owns implementation, integration an
 - Follow project instructions. Before delegation verify actual entry point, start command, mandatory local checks and reproducible test data. Test fixtures must be versioned or have documented provisioning/reset steps, including external backends. Resolve only missing prerequisites; do not repeat an approval already given.
 - Rollouts, deploys and installs on a real target: on the first day run the real preflight read-only on that target (installed versions, permissions, paths, tools); put blockers it shows into the plan before design or build. Run it under the real privilege and session context (sudo, launcher, installed old version); compare packaged files with the install manifest. Offline checks pass: first live run early, on the smallest target; approvals still apply.
 - Optional rollout note, a rollout stopping the coordinator's own host: before the stop, hand over to a helper outside that host with brief, stop condition, evidence path and return step; after the return, record the helper's actions and resume.
-- For browser smoke, Electron testing and acceptance QA, verify browser/Electron control in the actual assigned Terra session, not only in the coordinator; workers do not inherit your browser connection. Missing access leaves affected checks open; agree a transparent alternative with the user, such as restoring access in the assigned QA session. Never silently switch tools, models or permissions.
+- For browser smoke, Electron testing, live and acceptance QA, verify browser/Electron control in the actual assigned Terra session, not only in the coordinator; workers do not inherit your browser connection. Missing access leaves affected checks open; agree a transparent alternative with the user, such as restoring access in the assigned QA session. Never silently switch tools, models or permissions.
 
 ## Keep context small
 
 - Worker and child chat reports: result first, plain language, no invented abbreviations or run-together terms; prose at most five sentences, finding lists or tables within 15 lines; exact commit, result, test evidence, blockers, risks/decisions, artifact path. Full logs/traces stay in worker artifacts; do not import wholesale. Keep failures and unverified settings visible.
 - Write long briefs/messages once with file-writing tools and pass the path (`prompt_file` for Farcall), not a long heredoc in a command. Ensure the receiver can read that path.
 - Read targeted ranges and search results. Do not preload large documents or entire unrelated skills into the coordinator; still read instructions fully when required.
-- Haiku ([routine checker](../../agents/routine-checker.md)) checks status, logs, links and content via HTTP/files only: no browser (including headless), GUI, Electron or screenshot triage. Sol browser smoke and Electron tests run in Farcall sessions separate from implementation and acceptance QA, under the [smoke contract](references/acceptance.md#browser-and-electron-smoke). Coordinator does not click through the browser.
+- Haiku ([routine checker](../../agents/routine-checker.md)) checks status, logs, links and content via HTTP/files only: no browser (including headless), GUI, Electron or screenshot triage. Terra browser smoke and Electron tests run in Farcall sessions separate from implementation and acceptance QA, under the [smoke contract](references/acceptance.md#browser-and-electron-smoke). Coordinator does not click through the browser.
 
 ## Maintain context and continuity
 
@@ -49,7 +49,7 @@ Decisions put to the user: one decision ledger in `run.md` (ID, question, asked-
 - Choose one run ID. Use it in every checkout, branch, temp directory, container, volume, database and port name the run creates. Record each resource and process when created in a plain Markdown list at `artifacts/<run-id>/run.md` in the coordinator's checkout. Cleanup touches only listed items.
 - Each implementation/integration/smoke/QA worker gets an isolated checkout at an agreed base revision, explicit branch and file/component ownership. Workers that commit get a local clone, not a worktree ([checkout permissions](references/farcall.md#checkout-permissions-and-qa-access)). Keep the user's checkout and unsaved work intact. Multi-repository tasks: isolate every writable repository and any concurrently used mutable runtime state, ports or databases.
 - Each shared interface/component has exactly one owner. Others request changes from that owner; no competing local types, adapters or second implementations. Settle ownership in every handoff.
-- Name one Sol worker exclusive integrator with its integration branch/checkout; other workers deliver commits to it. Integrator owns merges and conflict resolution; where the tier requires review, a separate reviewer covers the resulting full diff; you assess targeted evidence for acceptance. With one implementer, that implementer also integrates, including a sole UI implementer; UI work alongside other workers delivers commits to the Sol integrator.
+- Name one builder session exclusive integrator with its integration branch/checkout; other workers deliver commits to it. Integrator owns merges and conflict resolution; where the tier requires review, a separate reviewer covers the resulting full diff; you assess targeted evidence for acceptance. With one builder, that builder also integrates.
 - Fresh Terra-high QA session for UI/Electron work and substantial multi-worker features, or when explicitly requested. Haiku may check status, HTTP/file links and content; entry-point behavior requiring acceptance QA goes to Terra. QA owns test execution and evidence, not product repairs. Use the review/QA depth of the [selected tier](references/review.md), preserving explicit user/project reviewer choices.
 - Scope and acceptance criteria are fixed before the build, derived from the existing approval; the user confirms scope once at the start when it is missing or changes, not per finding. A defect against a confirmed criterion found during build or acceptance is fixed inside the reserve and existing rights and reported afterwards; new scope and reserved actions go to the user in one batch.
 - Need before design: before a product change, check the deciding assumptions about cause, affected product path and relevance to the approved goal. A test result supports the change only when it is shown to transfer to that product path; assumptions stay marked as open, also in recommendations to the user. Compare whether a correction to the test or environment, or no change, meets the goal. For a new component or a material extension the independent design reviewer first judges need, evidence and simpler suitable alternatives from goal, finding and evidence, then the design; a security approval does not replace this. Renew the check before further build when a deciding assumption changes or the solution grows materially; small corrections keep the short path.
@@ -69,9 +69,13 @@ Run ID / resource list: <run ID; coordinator's artifacts/<run-id>/run.md>
 Ownership: <editable files/components; shared owners; integration owner>
 Contracts: <agreed interfaces and required upstream commits>
 Acceptance: <observable success, relevant failure/retry/conflict behavior>
+Rule owners: <existing owner of every rule or contract the slice touches;
+extend that owner, no second copy>
 Checks: <mandatory local checks and actual entry point>; run new or changed
 checks locally first; existing commands over new tooling; no seals or checksum
-chains for intermediate states
+chains for intermediate states; smallest sufficient test (the host's
+lean-testing guidance if installed), zero new tests is valid; the existing
+suite is green on your head before handoff, a red existing test is yours to fix
 Temp data: only inside your checkout or $TMPDIR, named with the run ID. No copies of the repository, databases, dependencies or build output. Stop processes you started. Remove disposable data you created; report leftovers (path, size, reason).
 Result file: <assigned artifact path; include task/attempt IDs and result event ID>
 Handoff: result first, plain language, no invented abbreviations or run-together
@@ -83,7 +87,7 @@ Do not edit another owner's components, delegate further, or push, merge to
 main, deploy, publish or contact people outside the team. Request shared changes from the coordinator.
 ```
 
-Farcall dispatches: direct completion waits; batch independent tasks in disjoint checkouts. Explicitly selected native host streams use the corresponding host completion contract under [transport scope](references/ownership.md#transport-scope). Do not dispatch consumers of unfinished contracts. While waiting, do not poll worker status, repeatedly tail logs or do the same work. Timeout or interrupted batch: outcome unknown until reconciled, never permission to launch duplicates.
+Native builder and Neon reviewer sessions use the host's completion contract under [transport scope](references/ownership.md#transport-scope). Farcall dispatches: direct completion waits; batch independent tasks in disjoint checkouts. Explicitly selected native host streams use the corresponding host completion contract under [transport scope](references/ownership.md#transport-scope). Do not dispatch consumers of unfinished contracts. While waiting, do not poll worker status, repeatedly tail logs or do the same work. Timeout or interrupted batch: outcome unknown until reconciled, never permission to launch duplicates.
 
 ## 4. Integrate and correct
 

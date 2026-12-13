@@ -2,7 +2,7 @@
 
 ![Split Orchestrator. One coordinator helps three coding mascots assemble their separate pieces.](docs/images/split-orchestrator-banner.png)
 
-Opus coordinates & reviews, and builds UI changes natively. Astra reviews the design of security, money & data work once before it is built, and reviews the diff when Opus built a non-UI change. Every security, money & data slice gets two independent diff reviews, one by Opus and one by Astra. Sol builds & integrates; Terra runs browser/Electron tests and acceptance QA through [Farcall](https://github.com/regenrek/farcall-mcp).
+Opus coordinates, and a fresh Opus session builds & integrates. Neon (Gemini) reviews each diff and runs the tests; without a Gemini route Astra takes that review. Astra reviews the design of security, money & data work once before it is built and gives each such slice a second, independent diff review. No model reviews its own build. Terra runs the first live test after the first slice, browser/Electron tests and acceptance QA through [Farcall](https://github.com/regenrek/farcall-mcp).
 
 A Claude Code plugin for clearly owned work, direct completion waits & checks against the real application. Use the fewest workers needed. One worker owns integration. A fresh Terra QA session tests the integrated app; Opus owns final acceptance.
 

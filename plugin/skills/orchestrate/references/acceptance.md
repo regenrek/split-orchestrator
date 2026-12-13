@@ -1,6 +1,6 @@
 # Acceptance evidence
 
-The [selected review tier and roles](review.md) determine who verifies the change. Coordinator defines expected behavior, examines relevant risks/findings and actual evidence, owns final acceptance. Implementers keep reproducible regression tests. Assigned QA exercises the integrated application without repairing product code; smoke alone is not acceptance. Trivial changes use their tier's local checks, no automatic extra QA/reviewer chain.
+The [selected review tier and roles](review.md) determine who verifies the change. Coordinator defines expected behavior, examines relevant risks/findings and actual evidence, owns final acceptance. Implementers keep reproducible regression tests. Assigned QA exercises the integrated application without repairing product code; smoke alone is not acceptance. A synthetic substitute (mock backend, stub harness, recorded replay, a test tool that bypasses the product) never counts as acceptance of a user path; it may support a finding. Trivial changes use their tier's local checks, no automatic extra QA/reviewer chain.
 
 ## Browser and Electron smoke
 
