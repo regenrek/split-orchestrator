@@ -1,6 +1,6 @@
 # Split Orchestrator in bb
 
-Install Split Orchestrator & Farcall's Codex worker on the machine running Claude Code, as in the [main README](../../README.md). Start a new Claude Code thread with `claude-opus-5-5`, high, and the [parent wait settings](../../docs/usage.md#setup). For UI tasks, verify browser control in the actual Terra QA session; a parent connection is not inherited.
+Install Split Orchestrator & Farcall's Codex worker on the machine running Claude Code, as in the [main README](../../README.md). Start a new Claude Code thread with `claude-opus-5-6`, high, and the [parent wait settings](../../docs/usage.md#setup). For UI tasks, verify browser control in the actual Terra QA session; a parent connection is not inherited.
 
 Optional: start BB Codex threads with `--service-tier fast` if you want the fast tier; Split records the tier actually used.
 

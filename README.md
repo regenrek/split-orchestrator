@@ -23,7 +23,7 @@ With Node 24+ & a signed-in Codex CLI available, start a new coordinator session
 
 ```sh
 CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0 MCP_TOOL_TIMEOUT=7200000 \
-  claude --model claude-opus-5-5 --effort high
+  claude --model claude-opus-5-6 --effort high
 ```
 
 [Setup, browser access & upgrading from 0.1](docs/usage.md).

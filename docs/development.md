@@ -8,7 +8,7 @@ To try the local plugin with a configured Farcall installation, start a new sess
 
 ```sh
 CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0 MCP_TOOL_TIMEOUT=7200000 \
-  claude --model claude-opus-5-5 --effort high \
+  claude --model claude-opus-5-6 --effort high \
   --plugin-dir /absolute/path/split-orchestrator/plugin
 ```
 

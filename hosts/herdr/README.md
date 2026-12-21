@@ -1,6 +1,6 @@
 # Split Orchestrator in herdr
 
-Use a Claude Code pane with Split Orchestrator & Farcall installed, following the [main README](../../README.md). Start the parent with `claude-opus-5-5`, high, and the completion-wait environment settings.
+Use a Claude Code pane with Split Orchestrator & Farcall installed, following the [main README](../../README.md). Start the parent with `claude-opus-5-6`, high, and the completion-wait environment settings.
 
 The coordinator starts native Opus builder sessions and dispatches Codex roles (Astra, Terra) through Farcall. This version does not provide herdr-projects worker profiles or use panes as an alternate implementation transport.
 

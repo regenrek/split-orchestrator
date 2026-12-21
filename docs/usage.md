@@ -24,7 +24,7 @@ Install Split Orchestrator & Farcall's `codex-worker` as shown in the README. Us
 
 ```sh
 CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0 MCP_TOOL_TIMEOUT=7200000 \
-  claude --model claude-opus-5-5 --effort high
+  claude --model claude-opus-5-6 --effort high
 ```
 
 Coordinator rules load at session start only when `SPLIT_ORCHESTRATOR_ROLE=coordinator` is set, or the role is unset or empty and the project has a run record `artifacts/<run-id>/run.md`. Any other nonempty role (for example `SPLIT_ORCHESTRATOR_ROLE=worker`) gets no coordinator rules. Set the environment before launching the session. The plugin cannot retrofit completion waiting into an already running session. An interrupted call must be reconciled before retrying; never launch duplicate work or replace the wait with model-driven polling.
