@@ -1,7 +1,7 @@
 {
   "name": "split-orchestrator",
   "displayName": "Split Orchestrator",
-  "version": "0.3.19",
+  "version": "0.4.0",
   "description": "Opus coordinates and builds; Neon reviews diffs and runs the tests (Astra without a Gemini route); Astra reviews security, money and data designs and gives them a second diff review; Terra tests live through Farcall.",
   "author": {
     "name": "Kevin Kern",

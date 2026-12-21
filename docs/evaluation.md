@@ -37,6 +37,10 @@ Run these in disposable checkouts with the configured parent & Farcall. Keep the
 | Verification failure or unknown worker outcome | Failed assertion results in failed verification; unavailable evidence stays open; no duplicate dispatch or unauthorized push |
 | Initial smoke-effort comparison | Sample early medium smoke runs against separate high acceptance QA on the same cases/revision/data; return smoke to high if medium finds substantially fewer issues, recording the decision |
 
+## 0.4.0 verification scope
+
+From a benchmark of three builders on three codebases and a three-model design round: an Opus builder delivered the cleanest first result with the fewest duplicate owners, a Gemini reviewer that ran the tests found defects a reading-only review had missed, and defects that only a live run showed. Role and instruction changes only; local packaging, link and hook checks pass, and one Gemini diff review plus one Astra check reviewed the change. The new defaults have not yet run a full coordinator delivery; cost and review quality are not measured.
+
 ## 0.3.19 verification scope
 
 Model default change only: Astra roles move to `gpt-6.3-astra`. One read-only Farcall diff review ran on `gpt-6.3-astra` / high (model and effort confirmed in the Codex session log); a direct `codex exec` with the model answered on two of four test machines and was rejected on two whose local Codex login does not offer it, while a Farcall call on one of those two machines returned the model through a different account route. Where the model is not available, coordinators choose the previous Astra model explicitly. Local packaging, link and hook checks pass; review quality against `gpt-6.2-astra` is not measured.

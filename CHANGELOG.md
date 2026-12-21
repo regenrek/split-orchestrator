@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-22)
 
+- Opus roles (coordinator, builder, last-resort reviewer) default to `claude-opus-5-6` (was `claude-opus-5-5`); start commands in the docs use it.
 - Builder: a fresh Opus session (`claude-opus-5-5`) builds and integrates every class, including UI; Sol no longer builds by default. The coordinator never builds or reviews.
 - Diff reviewer: Neon (`gemini-4-neon` / high) through a host session on a Gemini route; it runs the affected tests. Without a Gemini route Astra (`gpt-6.3-astra`) takes the diff review and Sol (`gpt-6.2-sol`) becomes the second reviewer where one is needed; the substitution is recorded. No model reviews its own build.
 - Security / money / data: Astra reviews the submitted design once before build and is the second diff reviewer. The second review now runs the affected tests too; no diff review is static-only. The design reviewer reviews the design it is given, no open-ended design work or probing.
